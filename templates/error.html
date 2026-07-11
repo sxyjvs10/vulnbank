@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Error{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>❌ {{ msg }}</h2>
+  <p style="margin-top:8px;font-size:13px;color:#8b949e">Hint: Set cookie <code style="color:#f80">is_admin=1</code> in browser DevTools → Application → Cookies, then refresh.</p>
+  <a class="btn btn-outline" style="margin-top:16px" href="/">Back to Home</a>
+</div>
+{% endblock %}

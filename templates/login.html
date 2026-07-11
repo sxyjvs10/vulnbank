@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Login{% endblock %}
+{% block content %}
+<div style="max-width:420px;margin:60px auto">
+<div class="card">
+  <h2>🔑 Login <span class="vuln">VULN-01: SQL Injection</span></h2>
+  <p style="margin-bottom:16px;font-size:12px;color:#8b949e">Try: username = <code style="color:#f80">admin'--</code> or <code style="color:#f80">' OR '1'='1'--</code></p>
+  {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <label>Username</label>
+    <input name="username" placeholder="admin' OR '1'='1'--" autocomplete="off">
+    <label>Password</label>
+    <input name="password" type="password" placeholder="anything">
+    <button class="btn" style="width:100%">Login</button>
+  </form>
+  <p style="margin-top:12px;font-size:12px;color:#8b949e">No account? <a class="link" href="/register">Register</a> | <a class="link" href="/reset">Forgot password?</a></p>
+</div>
+</div>
+{% endblock %}

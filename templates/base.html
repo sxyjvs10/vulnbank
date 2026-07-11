@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>VulnBank – {% block title %}Home{% endblock %}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0f;color:#c9d1d9;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+nav{background:#0d1117;border-bottom:2px solid #e22;padding:0 24px;display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.brand{color:#e22;font-weight:900;font-size:18px;padding:14px 0;margin-right:24px;letter-spacing:3px;text-decoration:none}
+nav a{color:#8b949e;text-decoration:none;padding:14px 10px;font-size:12.5px;transition:color .15s}
+nav a:hover{color:#e22}
+.spacer{flex:1}
+.user-tag{color:#e22;font-size:12.5px;padding:14px 10px}
+.container{max-width:1100px;margin:0 auto;padding:32px 24px}
+.card{background:#0d1117;border:1px solid #21262d;border-radius:10px;padding:24px;margin-bottom:20px}
+.card h2{color:#e22;font-size:14px;margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:22px;color:#e22;margin-bottom:8px}
+p{color:#8b949e;font-size:14px;line-height:1.6}
+input,textarea,select{background:#161b22;border:1px solid #30363d;color:#c9d1d9;padding:9px 12px;border-radius:6px;width:100%;margin-bottom:12px;font-family:inherit;font-size:14px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#e22}
+label{display:block;margin-bottom:4px;font-size:12px;color:#8b949e}
+.btn{background:#e22;color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{background:#c00}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-outline{background:transparent;border:1px solid #e22;color:#e22}
+.btn-outline:hover{background:#e22;color:#fff}
+.alert{padding:12px 16px;border-radius:6px;margin-bottom:16px;font-size:13px}
+.alert-error{background:#2d0a0a;border:1px solid #e22;color:#f88}
+.alert-success{background:#0a2d18;border:1px solid #2ea043;color:#56d364}
+.alert-info{background:#0a1a2d;border:1px solid #1f6feb;color:#58a6ff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#161b22;color:#8b949e;text-align:left;padding:8px 12px;border-bottom:1px solid #21262d;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:9px 12px;border-bottom:1px solid #161b22;vertical-align:top}
+tr:hover td{background:#161b22}
+pre{background:#161b22;border:1px solid #30363d;padding:14px;border-radius:6px;overflow-x:auto;font-size:12px;color:#56d364;white-space:pre-wrap;word-break:break-all}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.badge-red{background:#2d0a0a;color:#e22;border:1px solid #e22}
+.badge-green{background:#0a2d18;color:#2ea043}
+.badge-orange{background:#2d1a0a;color:#f80;border:1px solid #f80}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.vuln{font-family:monospace;font-size:11px;color:#f80;background:#2d1a0a;border:1px solid #f80;border-radius:4px;padding:1px 7px}
+a.link{color:#58a6ff;text-decoration:none}
+a.link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">⚠ VULNBANK</a>
+  <a href="/search">🔍 Search</a>
+  <a href="/feedback">💬 Feedback</a>
+  {% if session.user_id %}
+  <a href="/dashboard">📊 Dashboard</a>
+  <a href="/transfer">💸 Transfer</a>
+  <a href="/coupon">🎟 Coupon</a>
+  <a href="/notes">📝 Notes</a>
+  <a href="/upload">📁 Upload</a>
+  <a href="/ping">🌐 Ping</a>
+  <a href="/template">💉 SSTI</a>
+  <a href="/import">📄 XXE</a>
+  <a href="/deserialize">🥒 Pickle</a>
+  <a href="/admin">🔐 Admin</a>
+  <div class="spacer"></div>
+  <span class="user-tag">👤 {{ session.username }}</span>
+  <a href="/logout">Logout</a>
+  {% else %}
+  <div class="spacer"></div>
+  <a href="/login">Login</a>
+  <a href="/register">Register</a>
+  {% endif %}
+</nav>
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+</body>
+</html>

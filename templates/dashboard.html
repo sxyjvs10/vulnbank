@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>📊 Dashboard</h1>
+<div class="grid-2">
+<div class="card">
+  <h2>Account Info</h2>
+  <table>
+    <tr><td>ID</td><td><a class="link" href="/users/{{ user.id }}">#{{ user.id }}</a></td></tr>
+    <tr><td>Username</td><td>{{ user.username }}</td></tr>
+    <tr><td>Email</td><td>{{ user.email }}</td></tr>
+    <tr><td>Balance</td><td style="color:#56d364;font-weight:700">${{ "%.2f"|format(user.balance) }}</td></tr>
+    <tr><td>Role</td><td><span class="badge {% if user.is_admin %}badge-red{% else %}badge-green{% endif %}">{{ user.role }}</span></td></tr>
+    <tr><td>API Key</td><td style="font-family:monospace;font-size:12px">{{ user.api_key }}</td></tr>
+  </table>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn btn-sm btn-outline" href="/users/{{ user.id }}">View Profile</a>
+    <a class="btn btn-sm btn-outline" href="/transfer">Transfer</a>
+    <a class="btn btn-sm btn-outline" href="/coupon">Coupon</a>
+    <a class="btn btn-sm btn-outline" href="/notes">Notes</a>
+  </div>
+</div>
+<div class="card">
+  <h2>Recent Transactions</h2>
+  {% if transactions %}
+  <table>
+    <tr><th>From</th><th>To</th><th>Amount</th><th>Time</th></tr>
+    {% for tx in transactions %}
+    <tr>
+      <td>{{ tx.from_user }}</td>
+      <td>{{ tx.to_user }}</td>
+      <td style="color:{% if tx.amount < 0 %}#56d364{% else %}#e22{% endif %}">${{ "%.2f"|format(tx.amount) }}</td>
+      <td>{{ tx.timestamp }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No transactions yet.</p>{% endif %}
+</div>
+</div>
+<div class="card">
+  <h2>IDOR Test – View Other Users</h2>
+  <p style="margin-bottom:12px;font-size:13px">Browse any user profile — no access control on <code>/users/&lt;id&gt;</code></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    {% for i in range(1,5) %}
+    <a class="btn btn-sm btn-outline" href="/users/{{ i }}">/users/{{ i }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

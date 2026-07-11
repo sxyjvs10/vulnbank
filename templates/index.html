@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<h1>⚠ VulnBank — VAPT Practice Lab</h1>
+<p style="margin:8px 0 28px">A deliberately vulnerable web app with 21+ security flaws. For local VAPT practice only.</p>
+<div class="grid-3" style="margin-bottom:24px">
+  <div class="card"><h2>🔑 Auth Bugs</h2>
+    <p>SQL Injection login, weak sessions, plaintext passwords, predictable reset tokens.</p></div>
+  <div class="card"><h2>💉 Injection</h2>
+    <p>SQLi, XSS (stored + reflected), Command Injection, SSTI, XXE, Pickle RCE.</p></div>
+  <div class="card"><h2>🔓 Access Control</h2>
+    <p>IDOR, Broken Admin, Mass Assignment, JWT None-Alg bypass, CSRF.</p></div>
+  <div class="card"><h2>💼 Business Logic</h2>
+    <p>Negative transfers, coupon reuse, no balance checks, race conditions.</p></div>
+  <div class="card"><h2>📂 File Issues</h2>
+    <p>Path traversal, unrestricted upload, LFI.</p></div>
+  <div class="card"><h2>🕵️ Data Leaks</h2>
+    <p>Unauthenticated API, debug endpoint, verbose errors, env exposure.</p></div>
+</div>
+<div class="card">
+  <h2>Quick Start</h2>
+  <table>
+    <tr><th>Credential</th><th>Username</th><th>Password</th><th>Role</th></tr>
+    <tr><td></td><td>admin</td><td>admin123</td><td><span class="badge badge-red">admin</span></td></tr>
+    <tr><td></td><td>alice</td><td>alice123</td><td><span class="badge badge-green">user</span></td></tr>
+    <tr><td></td><td>bob</td><td>password</td><td><span class="badge badge-green">user</span></td></tr>
+  </table>
+</div>
+<div class="card">
+  <h2>Vulnerability Map</h2>
+  <table>
+    <tr><th>#</th><th>Vulnerability</th><th>Endpoint</th><th>Payload Example</th></tr>
+    <tr><td>01</td><td>SQL Injection (Login)</td><td><a class="link" href="/login">/login</a></td><td><code>' OR '1'='1'--</code></td></tr>
+    <tr><td>02</td><td>SQL Injection (Search)</td><td><a class="link" href="/search">/search</a></td><td><code>' UNION SELECT username,password,3,4,5,6,7,8 FROM users--</code></td></tr>
+    <tr><td>03</td><td>Reflected XSS</td><td><a class="link" href="/search">/search</a></td><td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td></tr>
+    <tr><td>04</td><td>Stored XSS</td><td><a class="link" href="/feedback">/feedback</a></td><td><code>&lt;img src=x onerror=alert(document.cookie)&gt;</code></td></tr>
+    <tr><td>05</td><td>Command Injection</td><td><a class="link" href="/ping">/ping</a></td><td><code>127.0.0.1 &amp; whoami</code></td></tr>
+    <tr><td>06</td><td>Path Traversal</td><td><a class="link" href="/read">/read</a></td><td><code>?file=../app.py</code></td></tr>
+    <tr><td>07</td><td>SSTI (Jinja2)</td><td><a class="link" href="/template">/template</a></td><td><code>{{7*7}}  {{config}}</code></td></tr>
+    <tr><td>08</td><td>Insecure Deserialization</td><td><a class="link" href="/deserialize">/deserialize</a></td><td>Base64 pickle payload</td></tr>
+    <tr><td>09</td><td>XXE</td><td><a class="link" href="/import">/import</a></td><td>DOCTYPE with SYSTEM entity</td></tr>
+    <tr><td>10</td><td>Unrestricted Upload</td><td><a class="link" href="/upload">/upload</a></td><td>Upload .py / .php shell</td></tr>
+    <tr><td>11</td><td>IDOR (User Data)</td><td>/users/&lt;id&gt;</td><td>Change ID 1–4</td></tr>
+    <tr><td>12</td><td>IDOR (Notes)</td><td>/notes?id=&lt;id&gt;</td><td>Access private notes</td></tr>
+    <tr><td>13</td><td>Mass Assignment</td><td><a class="link" href="/profile">/profile</a></td><td>POST {"is_admin":1,"balance":99999}</td></tr>
+    <tr><td>14</td><td>Broken Access Control</td><td><a class="link" href="/admin">/admin</a></td><td>Set cookie is_admin=1</td></tr>
+    <tr><td>15</td><td>JWT None-Alg Bypass</td><td>/api/profile</td><td>Forge token with alg:none</td></tr>
+    <tr><td>16</td><td>Sensitive Data Exposure</td><td><a class="link" href="/api/users">/api/users</a></td><td>No auth needed</td></tr>
+    <tr><td>17</td><td>Debug Info Leak</td><td><a class="link" href="/debug">/debug</a></td><td>Exposes secrets &amp; env</td></tr>
+    <tr><td>18</td><td>Business Logic – Negative Transfer</td><td><a class="link" href="/transfer">/transfer</a></td><td>amount=-9999</td></tr>
+    <tr><td>19</td><td>Business Logic – Coupon Reuse</td><td><a class="link" href="/coupon">/coupon</a></td><td>Reuse HALFOFF unlimited times</td></tr>
+    <tr><td>20</td><td>Predictable Reset Token</td><td><a class="link" href="/reset">/reset</a></td><td>base64(username)</td></tr>
+    <tr><td>21</td><td>Open Redirect</td><td>/redirect</td><td>?next=https://evil.com</td></tr>
+  </table>
+</div>
+{% endblock %}

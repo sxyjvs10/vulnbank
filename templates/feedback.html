@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Feedback{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>💬 Feedback Board <span class="vuln">VULN-04: Stored XSS</span></h2>
+  <p style="margin-bottom:16px;font-size:12px;color:#8b949e">Input is stored and rendered without sanitization. Try: <code style="color:#f80">&lt;img src=x onerror=alert(document.cookie)&gt;</code></p>
+  {% if session.user_id %}
+  <form method="POST" style="margin-bottom:20px">
+    <label>Your message (HTML allowed — XSS here!)</label>
+    <textarea name="content" rows="3" placeholder="<script>alert('XSS')</script>"></textarea>
+    <button class="btn">Post</button>
+  </form>
+  {% else %}
+  <div class="alert alert-info"><a class="link" href="/login">Login</a> to post feedback.</div>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>All Feedback</h2>
+  {% for f in feedbacks %}
+  <div style="background:#161b22;padding:12px;border-radius:6px;margin-bottom:10px;border-left:3px solid #e22">
+    <div style="font-size:11px;color:#8b949e;margin-bottom:6px">{{ f.username }} · {{ f.timestamp }}</div>
+    {# VULN: | safe renders raw HTML → Stored XSS #}
+    <div>{{ f.content | safe }}</div>
+  </div>
+  {% else %}
+  <p>No feedback yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

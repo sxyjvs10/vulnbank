@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Upload{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>📁 File Upload <span class="vuln">VULN-10: Unrestricted File Upload</span></h2>
+  <p style="margin-bottom:12px;font-size:12px;color:#8b949e">No file type check, no size limit, original filename used. Upload any file including .py scripts.</p>
+  {% if message %}<div class="alert alert-success">{{ message }}</div>{% endif %}
+  <form method="POST" enctype="multipart/form-data">
+    <label>Choose file (any type allowed)</label>
+    <input type="file" name="file" style="padding:6px">
+    <button class="btn" style="margin-top:8px">Upload</button>
+  </form>
+</div>
+{% if files %}
+<div class="card">
+  <h2>Uploaded Files</h2>
+  <table>
+    <tr><th>Filename</th></tr>
+    {% for f in files %}
+    <tr><td style="font-family:monospace">{{ f }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endblock %}

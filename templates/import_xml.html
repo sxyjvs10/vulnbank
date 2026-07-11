@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}XML Import{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>📄 XML Import <span class="vuln">VULN-09: XXE – XML External Entity</span></h2>
+  <p style="margin-bottom:12px;font-size:12px;color:#8b949e">XML parsed without disabling external entities. Note: Python's stdlib ET has limited XXE support; use with lxml for full exploitation.</p>
+  <pre style="margin-bottom:16px">&lt;!-- XXE payload to read files --&gt;
+&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE foo [&lt;!ENTITY xxe SYSTEM "file:///files/secret.txt"&gt;]&gt;
+&lt;data&gt;
+  &lt;item&gt;&amp;xxe;&lt;/item&gt;
+&lt;/data&gt;</pre>
+  <pre style="margin-bottom:16px">&lt;!-- Normal import --&gt;
+&lt;products&gt;
+  &lt;name&gt;Test Product&lt;/name&gt;
+  &lt;price&gt;9.99&lt;/price&gt;
+&lt;/products&gt;</pre>
+  <form method="POST">
+    <label>XML Data</label>
+    <textarea name="xml" rows="8" placeholder="Paste XML here...">{{ request.form.get('xml','') }}</textarea>
+    <button class="btn">Import</button>
+  </form>
+</div>
+{% if result %}
+<div class="card">
+  <h2>Parsed Result</h2>
+  <pre>{{ result }}</pre>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Coupon{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>🎟 Apply Coupon <span class="vuln">VULN-18: Business Logic – Coupon Reuse</span></h2>
+  <p style="margin-bottom:12px;font-size:12px;color:#8b949e">No per-user usage tracking. Apply the same coupon unlimited times. Vulnerable to race conditions.</p>
+  <div style="background:#161b22;padding:12px;border-radius:6px;margin-bottom:16px;font-size:12px">
+    <div style="color:#8b949e;margin-bottom:4px">Available codes:</div>
+    <code style="color:#f80">SAVE10</code> (10% off) &nbsp;
+    <code style="color:#f80">HALFOFF</code> (50% off) &nbsp;
+    <code style="color:#f80">FREE100</code> (100% off)
+  </div>
+  {% if result %}<div class="alert alert-success">{{ result }}</div>{% endif %}
+  <form method="POST">
+    <label>Coupon Code</label>
+    <input name="code" placeholder="HALFOFF">
+    <label>Amount (discount applied to this)</label>
+    <input name="amount" type="number" value="100">
+    <button class="btn">Apply</button>
+  </form>
+</div>
+{% endblock %}

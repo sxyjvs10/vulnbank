@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Ping{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>🌐 Ping Host <span class="vuln">VULN-05: Command Injection</span></h2>
+  <p style="margin-bottom:12px;font-size:12px;color:#8b949e">
+    Try: <code style="color:#f80">127.0.0.1 &amp; whoami</code> or <code style="color:#f80">127.0.0.1 | dir</code> or <code style="color:#f80">127.0.0.1 &amp; type files\secret.txt</code>
+  </p>
+  <form method="POST">
+    <label>Host or IP</label>
+    <input name="host" placeholder="127.0.0.1 & whoami" value="{{ request.form.get('host','') }}">
+    <button class="btn">Ping</button>
+  </form>
+</div>
+{% if result %}
+<div class="card">
+  <h2>Output</h2>
+  <pre>{{ result }}</pre>
+</div>
+{% endif %}
+{% endblock %}

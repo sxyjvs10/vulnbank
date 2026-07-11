@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Confirm Reset{% endblock %}
+{% block content %}
+<div style="max-width:440px;margin:60px auto">
+<div class="card">
+  <h2>🔑 Set New Password for <code style="color:#f80">{{ username }}</code></h2>
+  {% if msg %}<div class="alert alert-error">{{ msg }}</div>{% endif %}
+  <form method="POST">
+    <label>New Password</label>
+    <input name="password" type="password" placeholder="New password">
+    <input type="hidden" name="token" value="{{ token }}">
+    <button class="btn" style="width:100%">Reset Password</button>
+  </form>
+</div>
+</div>
+{% endblock %}
